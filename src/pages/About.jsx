@@ -6,7 +6,9 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 
 export default function About() {
-  const { settings } = useSite();
+  const { settings, godConfig } = useSite();
+  const theme = godConfig.theme || {};
+  const timeline = godConfig.timeline || [];
 
   return (
     <>
@@ -32,7 +34,7 @@ export default function About() {
               <p className="section-heading__sub">
                 Too many organizations juggle separate contractors for cabling, CCTV, phone systems, websites, and software — with nobody taking ownership when outages happen.
               </p>
-              <p style={{ marginTop: 14, color: '#475569', lineHeight: 1.7 }}>
+              <p style={{ marginTop: 14, color: 'var(--ink-muted)', lineHeight: 1.7 }}>
                 Since {settings.founded_year}, {settings.short_name} has operated as a lean, mobile and remote-first engineering team with a disciplined goal: deliver clean, documented, standards-compliant systems that businesses, hospitals, schools, and institutions can rely on every day.
               </p>
               <ul className="check-list" style={{ marginTop: 22 }}>
@@ -45,12 +47,16 @@ export default function About() {
 
             <Reveal delay={100}>
               <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 20, padding: 40, textAlign: 'center' }}>
-                <img src="/hero.png" alt={settings.brand_name} style={{ maxWidth: 320, width: '100%', margin: '0 auto 24px' }} />
+                <img
+                  src={theme.brand_banner_url || '/hero.png'}
+                  alt={settings.brand_name}
+                  style={{ maxWidth: 320, width: '100%', margin: '0 auto 24px', borderRadius: 12 }}
+                />
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, borderTop: '1px solid #e2e8f0', paddingTop: 20, textAlign: 'left' }}>
-                  <div><strong style={{ color: '#0b1f33', fontSize: 13 }}>Founded</strong><div style={{ color: '#475569' }}>{settings.founded_year}</div></div>
-                  <div><strong style={{ color: '#0b1f33', fontSize: 13 }}>Delivery</strong><div style={{ color: '#475569' }}>On-Site &amp; Remote (Kenya)</div></div>
-                  <div><strong style={{ color: '#0b1f33', fontSize: 13 }}>Email</strong><div style={{ color: '#2563eb', fontSize: 13.5 }}>{settings.email}</div></div>
-                  <div><strong style={{ color: '#0b1f33', fontSize: 13 }}>Phone</strong><div style={{ color: '#475569' }}>{settings.phone}</div></div>
+                  <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>Founded</strong><div style={{ color: '#475569' }}>{settings.founded_year}</div></div>
+                  <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>Delivery</strong><div style={{ color: '#475569' }}>On-Site &amp; Remote (Kenya)</div></div>
+                  <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>Email</strong><div style={{ color: 'var(--accent-blue)', fontSize: 13.5 }}>{settings.email}</div></div>
+                  <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>Phone</strong><div style={{ color: '#475569' }}>{settings.phone}</div></div>
                 </div>
               </div>
             </Reveal>
@@ -65,12 +71,20 @@ export default function About() {
               <div className="feature-card">
                 <span className="section-heading__eyebrow">Leadership</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
-                  <div style={{ width: 58, height: 58, borderRadius: 12, background: '#0b1f33', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Sora, sans-serif', fontWeight: 700, fontSize: 20 }}>
-                    {(settings.founder_name || 'JG').split(' ').map((n) => n[0]).join('').slice(0, 2)}
-                  </div>
+                  {theme.founder_photo_url ? (
+                    <img
+                      src={theme.founder_photo_url}
+                      alt={settings.founder_name}
+                      style={{ width: 64, height: 64, borderRadius: 14, objectFit: 'cover', border: '2px solid var(--accent)' }}
+                    />
+                  ) : (
+                    <div style={{ width: 58, height: 58, borderRadius: 12, background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20 }}>
+                      {(settings.founder_name || 'JG').split(' ').map((n) => n[0]).join('').slice(0, 2)}
+                    </div>
+                  )}
                   <div>
                     <h3 style={{ margin: 0 }}>{settings.founder_name}</h3>
-                    <span style={{ color: '#2563eb', fontSize: 13.5, fontWeight: 600 }}>{settings.founder_role}</span>
+                    <span style={{ color: 'var(--accent-blue)', fontSize: 13.5, fontWeight: 600 }}>{settings.founder_role}</span>
                   </div>
                 </div>
                 <p>{settings.founder_bio}</p>
@@ -89,16 +103,11 @@ export default function About() {
               <div className="feature-card">
                 <span className="section-heading__eyebrow">Our Progression</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 8 }}>
-                  {[
-                    ['2021', 'Founded', 'Launched with structured cabling, networking, and dependable business IT support.'],
-                    ['2022', 'Security & AMC Practice', 'Expanded into IP CCTV, biometric access control, and Annual Maintenance Contracts.'],
-                    ['2023', 'Cloud & Communications', 'Added AWS/Azure cloud, automated backups, IP-PBX/VoIP, and conferencing AV.'],
-                    ['2024–Present', 'Unified 8-Division Model', 'Integrated custom software (HMIS/ERP), web/SEO, and ICT consultancy & hardware supply.']
-                  ].map(([yr, title, desc]) => (
-                    <div key={yr} style={{ borderLeft: '3px solid #0ea5e9', paddingLeft: 16 }}>
-                      <strong style={{ color: '#2563eb', fontSize: 12.5 }}>{yr}</strong>
-                      <div style={{ fontFamily: 'Sora, sans-serif', fontWeight: 700, color: '#0b1f33' }}>{title}</div>
-                      <p style={{ fontSize: 13.5, marginTop: 2 }}>{desc}</p>
+                  {timeline.map((item) => (
+                    <div key={item.id || item.year} style={{ borderLeft: '3px solid var(--accent)', paddingLeft: 16 }}>
+                      <strong style={{ color: 'var(--accent-blue)', fontSize: 12.5 }}>{item.year}</strong>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--navy)' }}>{item.title}</div>
+                      <p style={{ fontSize: 13.5, marginTop: 2 }}>{item.desc}</p>
                     </div>
                   ))}
                 </div>

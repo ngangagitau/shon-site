@@ -302,3 +302,25 @@ create policy "Admin update media" on storage.objects for update to authenticate
 
 drop policy if exists "Admin delete media" on storage.objects;
 create policy "Admin delete media" on storage.objects for delete to authenticated using (bucket_id = 'media');
+
+-- --------------------------------------------------------------------------
+-- God Mode CMS Configuration (Theme, Sections, Custom Pages, Toggles, CSS)
+-- --------------------------------------------------------------------------
+create table if not exists public.god_config (
+  id integer primary key default 1 check (id = 1),
+  config jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+grant select on public.god_config to anon, authenticated;
+grant all on public.god_config to authenticated;
+
+alter table public.god_config enable row level security;
+
+drop policy if exists "Public read god_config" on public.god_config;
+create policy "Public read god_config" on public.god_config for select to anon, authenticated using (true);
+
+drop policy if exists "Auth manage god_config" on public.god_config;
+create policy "Auth manage god_config" on public.god_config for all to authenticated using (true) with check (true);
+
+insert into public.god_config (id, config) values (1, '{}'::jsonb) on conflict (id) do nothing;

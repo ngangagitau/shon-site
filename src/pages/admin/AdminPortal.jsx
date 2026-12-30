@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   LayoutDashboard,
+  Crown,
   Settings,
   Wrench,
   FolderKanban,
@@ -24,6 +25,7 @@ import { useSite } from '../../context/SiteContext';
 import { ICON_NAMES, ServiceIcon } from '../../lib/icons';
 import Seo from '../../components/Seo';
 import ImageUploader from '../../components/ImageUploader';
+import GodModeStudio from './GodModeStudio';
 
 const EMPTY_SERVICE = {
   slug: '',
@@ -123,7 +125,13 @@ export default function AdminPortal() {
   const [loginBusy, setLoginBusy] = useState(false);
 
   // Dashboard state
-  const [tab, setTab] = useState('dashboard');
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState(searchParams.get('tab') === 'godmode' ? 'godmode' : 'dashboard');
+
+  useEffect(() => {
+    const t = searchParams.get('tab');
+    if (t === 'godmode') setTab('godmode');
+  }, [searchParams]);
   const [toast, setToast] = useState('');
   const [settingsDraft, setSettingsDraft] = useState(settings);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -235,6 +243,7 @@ export default function AdminPortal() {
 
   const navItems = [
     { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+    { id: 'godmode', label: 'God Mode', icon: Crown, highlight: true },
     { id: 'settings', label: 'Site Settings', icon: Settings },
     { id: 'services', label: 'Services', icon: Wrench, badge: services.length },
     { id: 'projects', label: 'Projects', icon: FolderKanban, badge: projects.length },
@@ -273,7 +282,7 @@ export default function AdminPortal() {
           <button
             key={item.id}
             type="button"
-            className={`admin-nav-btn ${tab === item.id ? 'active' : ''}`}
+            className={`admin-nav-btn ${tab === item.id ? 'active' : ''} ${item.highlight && tab !== item.id ? 'admin-nav-btn--god' : ''}`}
             onClick={() => {
               setTab(item.id);
               if (item.id === 'settings') setSettingsDraft(settings);
@@ -348,6 +357,7 @@ export default function AdminPortal() {
             <div className="admin-card">
               <h2 style={{ fontSize: '1.15rem', marginBottom: 10 }}>Quick Actions</h2>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => setTab('godmode')}><Crown size={14} /> Open God Mode Studio</button>
                 <button type="button" className="btn btn-navy btn-sm" onClick={() => { setSettingsDraft(settings); setTab('settings'); }}>Edit Hero &amp; Contact Info</button>
                 <button type="button" className="btn btn-outline-dark btn-sm" onClick={() => { setTab('services'); setSvcModal({ ...EMPTY_SERVICE, code: String(services.length + 1).padStart(2, '0'), sort_order: services.length + 1, deliverablesText: '', tagsText: '' }); }}>+ Add Service</button>
                 <button type="button" className="btn btn-outline-dark btn-sm" onClick={() => { setTab('projects'); setPrjModal({ ...EMPTY_PROJECT, sort_order: projects.length + 1, outcomesText: '', tagsText: '' }); }}>+ Add Project</button>
@@ -368,6 +378,9 @@ export default function AdminPortal() {
             )}
           </>
         )}
+
+        {/* GOD MODE STUDIO */}
+        {tab === 'godmode' && <GodModeStudio notify={notify} />}
 
         {/* SITE SETTINGS */}
         {tab === 'settings' && (

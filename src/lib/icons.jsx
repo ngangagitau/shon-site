@@ -12,7 +12,22 @@ import {
   Lock,
   Cpu,
   Database,
-  Wifi
+  Wifi,
+  Zap,
+  FileCheck2,
+  Wrench,
+  Clock,
+  Award,
+  Shield,
+  Rocket,
+  Sparkles,
+  Users,
+  Layers,
+  CheckCircle2,
+  Star,
+  Building2,
+  HeartPulse,
+  GraduationCap
 } from 'lucide-react';
 
 export const ICON_MAP = {
@@ -28,7 +43,22 @@ export const ICON_MAP = {
   Lock,
   Cpu,
   Database,
-  Wifi
+  Wifi,
+  Zap,
+  FileCheck2,
+  Wrench,
+  Clock,
+  Award,
+  Shield,
+  Rocket,
+  Sparkles,
+  Users,
+  Layers,
+  CheckCircle2,
+  Star,
+  Building2,
+  HeartPulse,
+  GraduationCap
 };
 
 export const ICON_NAMES = Object.keys(ICON_MAP);
