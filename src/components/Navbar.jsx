@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Phone, Mail, MapPin, Lock, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { ServiceIcon } from '../lib/icons';
 
@@ -192,11 +192,6 @@ export default function Navbar() {
           </nav>
 
           <div className="nav__actions">
-            {toggles.show_admin_link_nav !== false && (
-              <Link to="/admin" className="nav__admin-link" title="Admin Portal">
-                <Lock size={12} /> Admin
-              </Link>
-            )}
             <Link to={godConfig.copy?.cta_primary_url || '/contact'} className="btn btn-primary btn-sm">
               {settings.hero_cta_primary || 'Get a Quote'}
             </Link>
@@ -235,13 +230,6 @@ export default function Navbar() {
                     {item.label}
                   </Link>
                 )
-              )}
-              {toggles.show_admin_link_nav !== false && (
-                <Link to="/admin" className="drawer__link">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <Lock size={14} /> Admin Portal (God Mode)
-                  </span>
-                </Link>
               )}
             </div>
 

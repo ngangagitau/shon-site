@@ -140,7 +140,7 @@ export const DEFAULT_GOD_CONFIG = {
     show_marquee: true,
     show_scroll_progress: true,
     show_whatsapp_fab: true,
-    show_admin_link_nav: true,
+    show_admin_link_nav: false,
     show_admin_link_footer: true,
     enable_animations: true,
     show_hero_panel: true

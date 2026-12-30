@@ -679,7 +679,6 @@ export default function GodModeStudio({ notify }) {
                 ['show_scroll_progress', 'Top Scroll Progress Bar'],
                 ['show_whatsapp_fab', 'Floating WhatsApp Button'],
                 ['enable_animations', 'Reveal & Hover Animations'],
-                ['show_admin_link_nav', 'Show Admin Button in Header'],
                 ['show_admin_link_footer', 'Show Admin Link in Footer']
               ].map(([k, lbl]) => (
                 <label key={k} className="toggle-tile">
